@@ -18,25 +18,25 @@ def check_sync() -> None:
     with Client(api_key="key") as client:
         assert_type(client.tournaments(name='test value'), MtggoldfishTournamentsResponse)
         assert_type(client.tournaments(_response_type='text', name='test value'), str)
-        assert_type(client.tournaments(_response_type='stream', format='standard', name='test value').read(), bytes)
+        assert_type(client.tournaments(_response_type='stream', name='test value').read(), bytes)
         assert_type(client.request('mtggoldfish-tournaments', {'name': 'test value'}), MtggoldfishTournamentsResponse)
         assert_type(client.mtggoldfish.tournaments(name='test value'), MtggoldfishTournamentsResponse)
         assert_type(client.mtggoldfish.tournaments(_response_type='text', name='test value'), str)
-        assert_type(client.mtggoldfish.tournaments(_response_type='stream', format='standard', name='test value').read(), bytes)
-        assert_type(client.tournaments(format='standard', name='test value'), str)
-        assert_type(client.mtggoldfish.tournaments(format='standard', name='test value'), str)
+        assert_type(client.mtggoldfish.tournaments(_response_type='stream', name='test value').read(), bytes)
+
+
 
 async def check_async() -> None:
     named: AsyncMTGGoldfishClient = AsyncClient(api_key="key")
     async with AsyncClient(api_key="key") as client:
         assert_type(await client.tournaments(name='test value'), MtggoldfishTournamentsResponse)
         assert_type(await client.tournaments(_response_type='text', name='test value'), str)
-        assert_type((await client.tournaments(_response_type='stream', format='standard', name='test value')).read(), bytes)
+        assert_type((await client.tournaments(_response_type='stream', name='test value')).read(), bytes)
         assert_type(await client.mtggoldfish.tournaments(name='test value'), MtggoldfishTournamentsResponse)
         assert_type(await client.mtggoldfish.tournaments(_response_type='text', name='test value'), str)
-        assert_type((await client.mtggoldfish.tournaments(_response_type='stream', format='standard', name='test value')).read(), bytes)
-        assert_type(await client.tournaments(format='standard', name='test value'), str)
-        assert_type(await client.mtggoldfish.tournaments(format='standard', name='test value'), str)
+        assert_type((await client.mtggoldfish.tournaments(_response_type='stream', name='test value')).read(), bytes)
+
+
 '''
 
 NEGATIVE_SOURCE = '''

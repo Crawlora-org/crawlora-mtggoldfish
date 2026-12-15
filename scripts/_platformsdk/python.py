@@ -133,6 +133,17 @@ def _operations_module(config: dict[str, Any], model: Any) -> str:
     )
 
 
+def _text_response_formats(operation: dict[str, Any], params: list[dict[str, Any]]) -> list[str]:
+    if "text/plain" not in operation.get("produces", []):
+        return []
+    format_param = next((param for param in params if param["name"] == "format"), None)
+    return [
+        str(value)
+        for value in (format_param or {}).get("enum", [])
+        if str(value).lower() not in {"json", "application/json"}
+    ]
+
+
 def _platform_stub(config: dict[str, Any], model: Any, assets: Path) -> str:
     """Add explicit autocomplete signatures to the generic runtime stubs."""
     core, generator = _load_helpers(assets)
@@ -162,10 +173,7 @@ def _platform_stub(config: dict[str, Any], model: Any, assets: Path) -> str:
             used_param_names.add(alias)
     text_responses: dict[str, tuple[str, list[str]]] = {}
     for operation_id, operation in model.operations.items():
-        if "text/plain" not in operation.get("produces", []):
-            continue
-        format_param = next((param for param in model.meta[operation_id]["params"] if param["name"] == "format"), None)
-        text_formats = [str(value) for value in (format_param or {}).get("enum", []) if str(value).lower() not in {"json", "application/json"}]
+        text_formats = _text_response_formats(operation, model.meta[operation_id]["params"])
         if text_formats:
             text_responses[operation_id] = (model.meta[operation_id]["type_base"], text_formats)
     for operation_id in text_responses:
@@ -363,7 +371,7 @@ def _test_fixture(model: Any, generator: Any) -> dict[str, Any]:
         return ", ".join(named)
 
     response_formats = next((param.get("enum", []) for param in params if param["name"] == "format"), [])
-    text_formats = [str(value) for value in response_formats if str(value).lower() not in {"json", "application/json"}]
+    text_formats = _text_response_formats(operation, params)
     default_values = dict(values)
     if "format" in default_values and "json" in response_formats:
         default_values["format"] = "json"
