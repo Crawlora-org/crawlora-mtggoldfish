@@ -1,0 +1,1279 @@
+{
+  "platform": "mtggoldfish",
+  "operationCount": 18,
+  "operationIds": [
+    "mtggoldfish-archetype",
+    "mtggoldfish-autocomplete",
+    "mtggoldfish-card",
+    "mtggoldfish-card-decks",
+    "mtggoldfish-deck",
+    "mtggoldfish-deck-search",
+    "mtggoldfish-filters",
+    "mtggoldfish-metagame",
+    "mtggoldfish-movers",
+    "mtggoldfish-price-history",
+    "mtggoldfish-price-index",
+    "mtggoldfish-price-list",
+    "mtggoldfish-search",
+    "mtggoldfish-set",
+    "mtggoldfish-sets",
+    "mtggoldfish-staples",
+    "mtggoldfish-tournament",
+    "mtggoldfish-tournaments"
+  ],
+  "methods": {
+    "archetype": "mtggoldfish-archetype",
+    "autocomplete": "mtggoldfish-autocomplete",
+    "card": "mtggoldfish-card",
+    "card_decks": "mtggoldfish-card-decks",
+    "deck": "mtggoldfish-deck",
+    "deck_search": "mtggoldfish-deck-search",
+    "filters": "mtggoldfish-filters",
+    "metagame": "mtggoldfish-metagame",
+    "movers": "mtggoldfish-movers",
+    "price_history": "mtggoldfish-price-history",
+    "price_index": "mtggoldfish-price-index",
+    "price_list": "mtggoldfish-price-list",
+    "search": "mtggoldfish-search",
+    "set": "mtggoldfish-set",
+    "sets": "mtggoldfish-sets",
+    "staples": "mtggoldfish-staples",
+    "tournament": "mtggoldfish-tournament",
+    "tournaments": "mtggoldfish-tournaments"
+  },
+  "operations": {
+    "mtggoldfish-archetype": {
+      "id": "mtggoldfish-archetype",
+      "method": "GET",
+      "path": "/mtggoldfish/archetype",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "archetype",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Archetype slug or numeric id from /mtggoldfish/metagame or /mtggoldfish/card-decks",
+          "in": "query",
+          "name": "archetype",
+          "required": true,
+          "type": "string",
+          "x-example": "standard-mono-green-landfall-woe"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mtggoldfish-autocomplete": {
+      "id": "mtggoldfish-autocomplete",
+      "method": "GET",
+      "path": "/mtggoldfish/autocomplete",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Card name text, up to 120 characters",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "lightning bolt"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mtggoldfish-card": {
+      "id": "mtggoldfish-card",
+      "method": "GET",
+      "path": "/mtggoldfish/card",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "card_path from any MTGGoldfish route, or the card page URL",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "/price/war-of-the-spark/207/nicol-bolas-dragon-god"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mtggoldfish-card-decks": {
+      "id": "mtggoldfish-card-decks",
+      "method": "GET",
+      "path": "/mtggoldfish/card-decks",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "card_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "formats",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "card_id from /mtggoldfish/card or /mtggoldfish/autocomplete",
+          "in": "query",
+          "name": "card_id",
+          "required": true,
+          "type": "string",
+          "x-example": "Orcish Bowmasters [LTR]"
+        },
+        {
+          "description": "Comma-separated formats; defaults to every format. Values: standard, modern, pioneer, historic, explorer, timeless, alchemy, pauper, legacy, vintage, penny_dreadful, premodern, duel_commander, commander, brawl, historic_brawl",
+          "in": "query",
+          "name": "formats",
+          "type": "string",
+          "x-example": "modern,legacy"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mtggoldfish-deck": {
+      "id": "mtggoldfish-deck",
+      "method": "GET",
+      "path": "/mtggoldfish/deck",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "paper",
+            "online",
+            "arena"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric deck id from tournament, archetype or deck-search results",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "8037058"
+        },
+        {
+          "description": "Price tab; defaults to paper",
+          "enum": [
+            "paper",
+            "online",
+            "arena"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mtggoldfish-deck-search": {
+      "id": "mtggoldfish-deck-search",
+      "method": "GET",
+      "path": "/mtggoldfish/deck-search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "standard",
+            "modern",
+            "pioneer",
+            "historic",
+            "explorer",
+            "timeless",
+            "alchemy",
+            "pauper",
+            "legacy",
+            "vintage",
+            "penny_dreadful",
+            "premodern",
+            "duel_commander",
+            "commander",
+            "brawl",
+            "arena_singleton",
+            "gladiator",
+            "artisan_historic",
+            "cascade",
+            "oathbreaker",
+            "canadian_highlander",
+            "old_school",
+            "no_banned_list_modern",
+            "frontier",
+            "tiny_leaders",
+            "limited",
+            "block",
+            "free_form"
+          ]
+        },
+        {
+          "name": "types",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "player",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "date_from",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "date_to",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "card",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "card_quantity",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "card_board",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "maindeck",
+            "sideboard",
+            "commander"
+          ]
+        },
+        {
+          "name": "card2",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "card2_quantity",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "card2_board",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "maindeck",
+            "sideboard",
+            "commander"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Advanced Query (up to 240 characters), the site's own syntax; replaces every simple filter below except page",
+          "in": "query",
+          "name": "query",
+          "type": "string",
+          "x-example": "format:modern usd<=200 date>=30d"
+        },
+        {
+          "description": "Deck name contains, up to 120 characters",
+          "in": "query",
+          "name": "name",
+          "type": "string",
+          "x-example": "landfall"
+        },
+        {
+          "description": "Deck format",
+          "enum": [
+            "standard",
+            "modern",
+            "pioneer",
+            "historic",
+            "explorer",
+            "timeless",
+            "alchemy",
+            "pauper",
+            "legacy",
+            "vintage",
+            "penny_dreadful",
+            "premodern",
+            "duel_commander",
+            "commander",
+            "brawl",
+            "arena_singleton",
+            "gladiator",
+            "artisan_historic",
+            "cascade",
+            "oathbreaker",
+            "canadian_highlander",
+            "old_school",
+            "no_banned_list_modern",
+            "frontier",
+            "tiny_leaders",
+            "limited",
+            "block",
+            "free_form"
+          ],
+          "in": "query",
+          "name": "format",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated deck sources (tournament, user); defaults to both",
+          "in": "query",
+          "name": "types",
+          "type": "string",
+          "x-example": "tournament"
+        },
+        {
+          "description": "Player or author name, up to 120 characters",
+          "in": "query",
+          "name": "player",
+          "type": "string"
+        },
+        {
+          "description": "Start date YYYY-MM-DD; defaults to 14 days before date_to",
+          "in": "query",
+          "name": "date_from",
+          "type": "string",
+          "x-example": "2026-10-01"
+        },
+        {
+          "description": "End date YYYY-MM-DD; defaults to today",
+          "in": "query",
+          "name": "date_to",
+          "type": "string",
+          "x-example": "2026-11-16"
+        },
+        {
+          "description": "A card the deck must contain",
+          "in": "query",
+          "name": "card",
+          "type": "string",
+          "x-example": "Llanowar Elves"
+        },
+        {
+          "description": "Minimum copies of card, 1-99; defaults to 1",
+          "in": "query",
+          "name": "card_quantity",
+          "type": "integer",
+          "x-example": 4
+        },
+        {
+          "description": "Where card must be",
+          "enum": [
+            "maindeck",
+            "sideboard",
+            "commander"
+          ],
+          "in": "query",
+          "name": "card_board",
+          "type": "string"
+        },
+        {
+          "description": "A second card the deck must contain",
+          "in": "query",
+          "name": "card2",
+          "type": "string"
+        },
+        {
+          "description": "Minimum copies of card2, 1-99; defaults to 1",
+          "in": "query",
+          "name": "card2_quantity",
+          "type": "integer"
+        },
+        {
+          "description": "Where card2 must be",
+          "enum": [
+            "maindeck",
+            "sideboard",
+            "commander"
+          ],
+          "in": "query",
+          "name": "card2_board",
+          "type": "string"
+        },
+        {
+          "description": "Page, 1-500; defaults to 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mtggoldfish-filters": {
+      "id": "mtggoldfish-filters",
+      "method": "GET",
+      "path": "/mtggoldfish/filters",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mtggoldfish-metagame": {
+      "id": "mtggoldfish-metagame",
+      "method": "GET",
+      "path": "/mtggoldfish/metagame",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "standard",
+            "modern",
+            "pioneer",
+            "historic",
+            "explorer",
+            "timeless",
+            "alchemy",
+            "pauper",
+            "legacy",
+            "vintage",
+            "penny_dreadful",
+            "premodern",
+            "duel_commander",
+            "commander",
+            "brawl"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Metagame format",
+          "enum": [
+            "standard",
+            "modern",
+            "pioneer",
+            "historic",
+            "explorer",
+            "timeless",
+            "alchemy",
+            "pauper",
+            "legacy",
+            "vintage",
+            "penny_dreadful",
+            "premodern",
+            "duel_commander",
+            "commander",
+            "brawl"
+          ],
+          "in": "query",
+          "name": "format",
+          "required": true,
+          "type": "string",
+          "x-example": "modern"
+        },
+        {
+          "description": "Page, 1-500; defaults to 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mtggoldfish-movers": {
+      "id": "mtggoldfish-movers",
+      "method": "GET",
+      "path": "/mtggoldfish/movers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "paper",
+            "online"
+          ]
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "direction",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "winners",
+            "losers"
+          ]
+        },
+        {
+          "name": "period",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "dod",
+            "wow"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Price type; defaults to paper",
+          "enum": [
+            "paper",
+            "online"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "all, a format (standard, modern, pioneer, pauper, legacy, vintage) or a lower-case set code from /mtggoldfish/sets; defaults to all",
+          "in": "query",
+          "name": "scope",
+          "type": "string",
+          "x-example": "standard"
+        },
+        {
+          "description": "Defaults to winners",
+          "enum": [
+            "winners",
+            "losers"
+          ],
+          "in": "query",
+          "name": "direction",
+          "type": "string"
+        },
+        {
+          "description": "Day over day or week over week; defaults to dod",
+          "enum": [
+            "dod",
+            "wow"
+          ],
+          "in": "query",
+          "name": "period",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mtggoldfish-price-history": {
+      "id": "mtggoldfish-price-history",
+      "method": "GET",
+      "path": "/mtggoldfish/price-history",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "card",
+            "set"
+          ]
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "paper",
+            "online"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "card_id from /mtggoldfish/card or autocomplete, or a set price_history_id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "Llanowar Elves [FDN]"
+        },
+        {
+          "description": "card or set; defaults to card",
+          "enum": [
+            "card",
+            "set"
+          ],
+          "in": "query",
+          "name": "kind",
+          "type": "string"
+        },
+        {
+          "description": "Price type; defaults to paper",
+          "enum": [
+            "paper",
+            "online"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mtggoldfish-price-index": {
+      "id": "mtggoldfish-price-index",
+      "method": "GET",
+      "path": "/mtggoldfish/price-index",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "index",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "WOE_EOE",
+            "pioneer",
+            "modern",
+            "legacy",
+            "vintage",
+            "PAUPER",
+            "RESERVED_LIST"
+          ]
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "paper",
+            "online"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Price index",
+          "enum": [
+            "WOE_EOE",
+            "pioneer",
+            "modern",
+            "legacy",
+            "vintage",
+            "PAUPER",
+            "RESERVED_LIST"
+          ],
+          "in": "query",
+          "name": "index",
+          "required": true,
+          "type": "string",
+          "x-example": "modern"
+        },
+        {
+          "description": "Price type; defaults to paper",
+          "enum": [
+            "paper",
+            "online"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mtggoldfish-price-list": {
+      "id": "mtggoldfish-price-list",
+      "method": "GET",
+      "path": "/mtggoldfish/price-list",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "list",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "standard",
+            "pioneer",
+            "modern_one",
+            "modern_two",
+            "legacy_one",
+            "legacy_two",
+            "special",
+            "boosters"
+          ]
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "paper",
+            "online"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Price list",
+          "enum": [
+            "standard",
+            "pioneer",
+            "modern_one",
+            "modern_two",
+            "legacy_one",
+            "legacy_two",
+            "special",
+            "boosters"
+          ],
+          "in": "query",
+          "name": "list",
+          "required": true,
+          "type": "string",
+          "x-example": "standard"
+        },
+        {
+          "description": "Price type; defaults to paper",
+          "enum": [
+            "paper",
+            "online"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mtggoldfish-search": {
+      "id": "mtggoldfish-search",
+      "method": "GET",
+      "path": "/mtggoldfish/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "mode",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "cards",
+            "printings",
+            "decks",
+            "tournaments"
+          ]
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "name",
+            "set",
+            "rarity"
+          ]
+        },
+        {
+          "name": "sort_direction",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text, up to 120 characters",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "lightning bolt"
+        },
+        {
+          "description": "What to search; defaults to printings",
+          "enum": [
+            "cards",
+            "printings",
+            "decks",
+            "tournaments"
+          ],
+          "in": "query",
+          "name": "mode",
+          "type": "string"
+        },
+        {
+          "description": "Order of the card modes; defaults to name",
+          "enum": [
+            "name",
+            "set",
+            "rarity"
+          ],
+          "in": "query",
+          "name": "sort_by",
+          "type": "string"
+        },
+        {
+          "description": "Direction of the card modes; defaults to asc",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "sort_direction",
+          "type": "string"
+        },
+        {
+          "description": "Page, 1-500; defaults to 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mtggoldfish-set": {
+      "id": "mtggoldfish-set",
+      "method": "GET",
+      "path": "/mtggoldfish/set",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "set",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "subset",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Set slug from /mtggoldfish/sets",
+          "in": "query",
+          "name": "set",
+          "required": true,
+          "type": "string",
+          "x-example": "Bloomburrow"
+        },
+        {
+          "description": "Subset slug from the subsets list of this route; defaults to the main set",
+          "in": "query",
+          "name": "subset",
+          "type": "string",
+          "x-example": "Main Set Foils"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mtggoldfish-sets": {
+      "id": "mtggoldfish-sets",
+      "method": "GET",
+      "path": "/mtggoldfish/sets",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mtggoldfish-staples": {
+      "id": "mtggoldfish-staples",
+      "method": "GET",
+      "path": "/mtggoldfish/staples",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "standard",
+            "modern",
+            "pioneer",
+            "historic",
+            "explorer",
+            "timeless",
+            "alchemy",
+            "pauper",
+            "legacy",
+            "vintage",
+            "penny_dreadful",
+            "premodern",
+            "duel_commander"
+          ]
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "creatures",
+            "spells",
+            "lands"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Staples format",
+          "enum": [
+            "standard",
+            "modern",
+            "pioneer",
+            "historic",
+            "explorer",
+            "timeless",
+            "alchemy",
+            "pauper",
+            "legacy",
+            "vintage",
+            "penny_dreadful",
+            "premodern",
+            "duel_commander"
+          ],
+          "in": "query",
+          "name": "format",
+          "required": true,
+          "type": "string",
+          "x-example": "modern"
+        },
+        {
+          "description": "Defaults to all",
+          "enum": [
+            "all",
+            "creatures",
+            "spells",
+            "lands"
+          ],
+          "in": "query",
+          "name": "category",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mtggoldfish-tournament": {
+      "id": "mtggoldfish-tournament",
+      "method": "GET",
+      "path": "/mtggoldfish/tournament",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Tournament id or slug from /mtggoldfish/tournaments",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "68018"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mtggoldfish-tournaments": {
+      "id": "mtggoldfish-tournaments",
+      "method": "GET",
+      "path": "/mtggoldfish/tournaments",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "name",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "standard",
+            "modern",
+            "pioneer",
+            "historic",
+            "explorer",
+            "timeless",
+            "alchemy",
+            "pauper",
+            "legacy",
+            "vintage",
+            "penny_dreadful",
+            "premodern"
+          ]
+        },
+        {
+          "name": "date_from",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "date_to",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Event name contains, up to 120 characters",
+          "in": "query",
+          "name": "name",
+          "type": "string",
+          "x-example": "Challenge"
+        },
+        {
+          "description": "Tournament format",
+          "enum": [
+            "standard",
+            "modern",
+            "pioneer",
+            "historic",
+            "explorer",
+            "timeless",
+            "alchemy",
+            "pauper",
+            "legacy",
+            "vintage",
+            "penny_dreadful",
+            "premodern"
+          ],
+          "in": "query",
+          "name": "format",
+          "type": "string"
+        },
+        {
+          "description": "Start date YYYY-MM-DD; defaults to 14 days before date_to",
+          "in": "query",
+          "name": "date_from",
+          "type": "string",
+          "x-example": "2026-10-01"
+        },
+        {
+          "description": "End date YYYY-MM-DD; defaults to today",
+          "in": "query",
+          "name": "date_to",
+          "type": "string",
+          "x-example": "2026-11-16"
+        },
+        {
+          "description": "Page, 1-500; defaults to 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

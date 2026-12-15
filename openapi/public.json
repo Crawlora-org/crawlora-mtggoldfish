@@ -1,0 +1,3100 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.Archetype": {
+      "properties": {
+        "colors": {
+          "type": "string"
+        },
+        "deck_count": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "key_cards": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "meta_share_pct": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "price_online": {
+          "type": "number"
+        },
+        "price_paper": {
+          "type": "number"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.ArchetypeResponse": {
+      "properties": {
+        "archetype": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "card_breakdown": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.BreakdownCard"
+          },
+          "type": "array"
+        },
+        "deck_date": {
+          "type": "string"
+        },
+        "deck_source": {
+          "type": "string"
+        },
+        "deck_source_url": {
+          "type": "string"
+        },
+        "decklist": {
+          "$ref": "#/definitions/mtggoldfish.Decklist"
+        },
+        "event": {
+          "type": "string"
+        },
+        "event_result": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "price_online": {
+          "type": "number"
+        },
+        "price_paper": {
+          "type": "number"
+        },
+        "recent_decks": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.EventDecks"
+          },
+          "type": "array"
+        },
+        "representative_deck_id": {
+          "type": "string"
+        },
+        "tournament_id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.ArchetypeShare": {
+      "properties": {
+        "archetype": {
+          "type": "string"
+        },
+        "archetype_id": {
+          "type": "string"
+        },
+        "decks": {
+          "type": "integer"
+        },
+        "share_pct": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.AutocompleteResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string"
+        },
+        "suggestions": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.Suggestion"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.BreakdownCard": {
+      "properties": {
+        "average_copies": {
+          "type": "number"
+        },
+        "card": {
+          "$ref": "#/definitions/mtggoldfish.CardRef"
+        },
+        "deck_share_pct": {
+          "type": "number"
+        },
+        "section": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.CardDeck": {
+      "properties": {
+        "archetype": {
+          "type": "string"
+        },
+        "archetype_slug": {
+          "type": "string"
+        },
+        "colors": {
+          "type": "string"
+        },
+        "deck_count": {
+          "type": "integer"
+        },
+        "format": {
+          "type": "string"
+        },
+        "price_paper": {
+          "type": "number"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.CardDecksResponse": {
+      "properties": {
+        "card_id": {
+          "type": "string"
+        },
+        "card_name": {
+          "type": "string"
+        },
+        "decks": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.CardDeck"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "formats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.CardRef": {
+      "properties": {
+        "card_id": {
+          "type": "string"
+        },
+        "card_path": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "reserved_list": {
+          "type": "boolean"
+        },
+        "set_code": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "uuid": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.CardResponse": {
+      "properties": {
+        "artist": {
+          "type": "string"
+        },
+        "buylist_prices": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.VendorPrice"
+          },
+          "type": "array"
+        },
+        "card_id": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "legalities": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.Legality"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "oracle_text": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "price_online": {
+          "type": "number"
+        },
+        "price_paper": {
+          "type": "number"
+        },
+        "printings": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.Printing"
+          },
+          "type": "array"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "sell_prices": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.VendorPrice"
+          },
+          "type": "array"
+        },
+        "set_name": {
+          "type": "string"
+        },
+        "set_slug": {
+          "type": "string"
+        },
+        "stat": {
+          "type": "string"
+        },
+        "type_line": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "uuid": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.DeckCard": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.DeckEntry": {
+      "properties": {
+        "card": {
+          "$ref": "#/definitions/mtggoldfish.CardRef"
+        },
+        "category": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "section": {
+          "type": "string"
+        },
+        "wildcards": {
+          "description": "Wildcards is the Arena tab's per-card wildcard cost (for example \"4 Unc.\").",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.DeckResponse": {
+      "properties": {
+        "arena_rarities": {
+          "type": "string"
+        },
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.DeckEntry"
+          },
+          "type": "array"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "main_count": {
+          "type": "integer"
+        },
+        "sideboard_count": {
+          "type": "integer"
+        },
+        "total_price": {
+          "type": "number"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.DeckRow": {
+      "properties": {
+        "colors": {
+          "type": "string"
+        },
+        "deck_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "place": {
+          "type": "string"
+        },
+        "player": {
+          "type": "string"
+        },
+        "price_online": {
+          "type": "number"
+        },
+        "price_paper": {
+          "type": "number"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.DeckSearchResponse": {
+      "properties": {
+        "decks": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.DeckSearchResult"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "filters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.DeckSearchResult": {
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "deck_id": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "tournament_id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.Decklist": {
+      "properties": {
+        "main": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.DeckCard"
+          },
+          "type": "array"
+        },
+        "main_count": {
+          "type": "integer"
+        },
+        "other": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/definitions/mtggoldfish.DeckCard"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "sideboard": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.DeckCard"
+          },
+          "type": "array"
+        },
+        "sideboard_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.EventDecks": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "decks": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.DeckRow"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "tournament_id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.FiltersResponse": {
+      "properties": {
+        "card_deck_formats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "deck_boards": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "deck_search_formats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "deck_search_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "deck_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "metagame_formats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "metagame_period_note": {
+          "type": "string"
+        },
+        "mover_directions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "mover_periods": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "mover_scope_note": {
+          "type": "string"
+        },
+        "mover_scopes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price_history_kinds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price_indexes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price_lists": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "staple_categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "staple_formats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tournament_formats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "verified": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.HistoryEvent": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.HistoryPoint": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.IndexCard": {
+      "properties": {
+        "card": {
+          "$ref": "#/definitions/mtggoldfish.CardRef"
+        },
+        "day_delta": {
+          "type": "number"
+        },
+        "day_pct": {
+          "type": "number"
+        },
+        "price": {
+          "type": "number"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "set_code": {
+          "type": "string"
+        },
+        "week_delta": {
+          "type": "number"
+        },
+        "week_pct": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.IndexSummary": {
+      "properties": {
+        "change": {
+          "type": "number"
+        },
+        "declining_cards": {
+          "type": "integer"
+        },
+        "rising_cards": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.Legality": {
+      "properties": {
+        "format": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.MetagameResponse": {
+      "properties": {
+        "archetypes": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.Archetype"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "period": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.Mover": {
+      "properties": {
+        "card": {
+          "$ref": "#/definitions/mtggoldfish.CardRef"
+        },
+        "change": {
+          "type": "number"
+        },
+        "change_pct": {
+          "type": "number"
+        },
+        "price": {
+          "type": "number"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "set_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.MoversResponse": {
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "movers": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.Mover"
+          },
+          "type": "array"
+        },
+        "period": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.PriceChange": {
+      "properties": {
+        "current": {
+          "type": "number"
+        },
+        "day_delta": {
+          "type": "number"
+        },
+        "day_pct": {
+          "type": "number"
+        },
+        "week_delta": {
+          "type": "number"
+        },
+        "week_pct": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.PriceHistoryResponse": {
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.HistoryEvent"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.HistoryPoint"
+          },
+          "type": "array"
+        },
+        "series": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.PriceIndexResponse": {
+      "properties": {
+        "card_count_summary": {
+          "type": "string"
+        },
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.IndexCard"
+          },
+          "type": "array"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "index": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "summary": {
+          "$ref": "#/definitions/mtggoldfish.IndexSummary"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.PriceListCard": {
+      "properties": {
+        "card": {
+          "$ref": "#/definitions/mtggoldfish.CardRef"
+        },
+        "price": {
+          "type": "number"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "trend": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.PriceListResponse": {
+      "properties": {
+        "card_count": {
+          "type": "integer"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "list": {
+          "type": "string"
+        },
+        "sets": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.PriceListSet"
+          },
+          "type": "array"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.PriceListSet": {
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.PriceListCard"
+          },
+          "type": "array"
+        },
+        "set": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.Printing": {
+      "properties": {
+        "badges": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "card": {
+          "$ref": "#/definitions/mtggoldfish.CardRef"
+        },
+        "price_online": {
+          "type": "number"
+        },
+        "price_paper": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.SearchCard": {
+      "properties": {
+        "card": {
+          "$ref": "#/definitions/mtggoldfish.CardRef"
+        },
+        "foil": {
+          "type": "boolean"
+        },
+        "price_paper": {
+          "type": "number"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "set_code": {
+          "type": "string"
+        },
+        "set_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.SearchDeck": {
+      "properties": {
+        "archetype": {
+          "type": "string"
+        },
+        "archetype_slug": {
+          "type": "string"
+        },
+        "colors": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.SearchResponse": {
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.SearchCard"
+          },
+          "type": "array"
+        },
+        "decks": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.SearchDeck"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "sort_by": {
+          "type": "string"
+        },
+        "sort_direction": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "tournaments": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.SearchTournament"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.SearchTournament": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "tournament_id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.SetCard": {
+      "properties": {
+        "arena": {
+          "$ref": "#/definitions/mtggoldfish.PriceChange"
+        },
+        "card_id": {
+          "type": "string"
+        },
+        "card_path": {
+          "type": "string"
+        },
+        "finish": {
+          "type": "string"
+        },
+        "foil": {
+          "type": "boolean"
+        },
+        "image": {
+          "type": "string"
+        },
+        "mana_cost": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "online": {
+          "$ref": "#/definitions/mtggoldfish.PriceChange"
+        },
+        "paper": {
+          "$ref": "#/definitions/mtggoldfish.PriceChange"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "set_code": {
+          "type": "string"
+        },
+        "subset": {
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        },
+        "uuid": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.SetResponse": {
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.SetCard"
+          },
+          "type": "array"
+        },
+        "code": {
+          "type": "string"
+        },
+        "current_subset": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "price_history_id": {
+          "type": "string"
+        },
+        "release_date": {
+          "type": "string"
+        },
+        "set": {
+          "type": "string"
+        },
+        "subsets": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.Subset"
+          },
+          "type": "array"
+        },
+        "total_price_online": {
+          "type": "number"
+        },
+        "total_price_paper": {
+          "type": "number"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.SetSummary": {
+      "properties": {
+        "block": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "groups": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "logo": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "release_date": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.SetsResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "groups": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sets": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.SetSummary"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.Standing": {
+      "properties": {
+        "colors": {
+          "type": "string"
+        },
+        "deck": {
+          "type": "string"
+        },
+        "deck_id": {
+          "type": "string"
+        },
+        "place": {
+          "type": "string"
+        },
+        "player": {
+          "type": "string"
+        },
+        "price_online": {
+          "type": "number"
+        },
+        "price_paper": {
+          "type": "number"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.Staple": {
+      "properties": {
+        "average_copies": {
+          "type": "number"
+        },
+        "card": {
+          "$ref": "#/definitions/mtggoldfish.CardRef"
+        },
+        "deck_share_pct": {
+          "type": "number"
+        },
+        "mana_cost": {
+          "type": "string"
+        },
+        "rank": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.StaplesResponse": {
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.Staple"
+          },
+          "type": "array"
+        },
+        "category": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.Subset": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.Suggestion": {
+      "properties": {
+        "card_id": {
+          "type": "string"
+        },
+        "card_path": {
+          "type": "string"
+        },
+        "finish": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "oracle_name": {
+          "type": "string"
+        },
+        "set": {
+          "type": "string"
+        },
+        "set_code": {
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        },
+        "uuid": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.TopCard": {
+      "properties": {
+        "card": {
+          "$ref": "#/definitions/mtggoldfish.CardRef"
+        },
+        "copies": {
+          "type": "integer"
+        },
+        "deck_share_pct": {
+          "type": "number"
+        },
+        "list": {
+          "type": "string"
+        },
+        "rank": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.TournamentResponse": {
+      "properties": {
+        "archetype_breakdown": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.ArchetypeShare"
+          },
+          "type": "array"
+        },
+        "date": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "standings": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.Standing"
+          },
+          "type": "array"
+        },
+        "top_cards": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.TopCard"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.TournamentSummary": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "deck_count": {
+          "type": "integer"
+        },
+        "format": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.TournamentsResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "filters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "tournaments": {
+          "items": {
+            "$ref": "#/definitions/mtggoldfish.TournamentSummary"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.VendorPrice": {
+      "properties": {
+        "market": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        },
+        "url": {
+          "type": "string"
+        },
+        "vendor": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.archetypeResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mtggoldfish.ArchetypeResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.autocompleteResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mtggoldfish.AutocompleteResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.cardDecksResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mtggoldfish.CardDecksResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.cardResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mtggoldfish.CardResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.deckResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mtggoldfish.DeckResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.deckSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mtggoldfish.DeckSearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.filtersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mtggoldfish.FiltersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.metagameResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mtggoldfish.MetagameResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.moversResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mtggoldfish.MoversResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.priceHistoryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mtggoldfish.PriceHistoryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.priceIndexResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mtggoldfish.PriceIndexResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.priceListResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mtggoldfish.PriceListResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mtggoldfish.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.setResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mtggoldfish.SetResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.setsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mtggoldfish.SetsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.staplesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mtggoldfish.StaplesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.tournamentResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mtggoldfish.TournamentResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mtggoldfish.tournamentsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/mtggoldfish.TournamentsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/mtggoldfish/archetype": {
+      "get": {
+        "description": "Returns one archetype: its representative decklist (main deck and sideboard), the event, placement, source and date it came from, paper and MTGO deck prices, the card breakdown (average copies and share of decks for each card) and the archetype's recent tournament decks.",
+        "operationId": "mtggoldfish-archetype",
+        "parameters": [
+          {
+            "description": "Archetype slug or numeric id from /mtggoldfish/metagame or /mtggoldfish/card-decks",
+            "in": "query",
+            "name": "archetype",
+            "required": true,
+            "type": "string",
+            "x-example": "standard-mono-green-landfall-woe"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mtggoldfish.archetypeResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an MTGGoldfish archetype",
+        "tags": [
+          "mtggoldfish"
+        ]
+      }
+    },
+    "/mtggoldfish/autocomplete": {
+      "get": {
+        "description": "Returns the printings matching a card-name query from MTGGoldfish's search box: name, set, set code, collector number, finish, card_id and card_path for /mtggoldfish/card and /mtggoldfish/price-history.",
+        "operationId": "mtggoldfish-autocomplete",
+        "parameters": [
+          {
+            "description": "Card name text, up to 120 characters",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "lightning bolt"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mtggoldfish.autocompleteResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Autocomplete MTGGoldfish card names",
+        "tags": [
+          "mtggoldfish"
+        ]
+      }
+    },
+    "/mtggoldfish/card": {
+      "get": {
+        "description": "Returns one printing's price page: paper and MTGO prices, retailer and buylist prices, oracle text, type line, rarity, artist, legality in every format and every other printing with its paper and MTGO price. Use card_id with /mtggoldfish/price-history.",
+        "operationId": "mtggoldfish-card",
+        "parameters": [
+          {
+            "description": "card_path from any MTGGoldfish route, or the card page URL",
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "/price/war-of-the-spark/207/nicol-bolas-dragon-god"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mtggoldfish.cardResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an MTGGoldfish card price page",
+        "tags": [
+          "mtggoldfish"
+        ]
+      }
+    },
+    "/mtggoldfish/card-decks": {
+      "get": {
+        "description": "Returns the card page's \"Decks Using\" table: the up to 10 archetypes with the most recent decks that play a card, each with its deck count, format, colors, paper deck price and archetype slug for /mtggoldfish/archetype. Optionally limit to one or more formats. Every printing of a card returns the same table.",
+        "operationId": "mtggoldfish-card-decks",
+        "parameters": [
+          {
+            "description": "card_id from /mtggoldfish/card or /mtggoldfish/autocomplete",
+            "in": "query",
+            "name": "card_id",
+            "required": true,
+            "type": "string",
+            "x-example": "Orcish Bowmasters [LTR]"
+          },
+          {
+            "description": "Comma-separated formats; defaults to every format. Values: standard, modern, pioneer, historic, explorer, timeless, alchemy, pauper, legacy, vintage, penny_dreadful, premodern, duel_commander, commander, brawl, historic_brawl",
+            "in": "query",
+            "name": "formats",
+            "type": "string",
+            "x-example": "modern,legacy"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mtggoldfish.cardDecksResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get MTGGoldfish archetypes that play a card",
+        "tags": [
+          "mtggoldfish"
+        ]
+      }
+    },
+    "/mtggoldfish/deck": {
+      "get": {
+        "description": "Returns one deck's full list by numeric deck id: every card with quantity, section (main, sideboard, commander, companion), card type group, per-copy price and printing link, the deck's total price in the selected tab and Arena wildcard needs.",
+        "operationId": "mtggoldfish-deck",
+        "parameters": [
+          {
+            "description": "Numeric deck id from tournament, archetype or deck-search results",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "8037058"
+          },
+          {
+            "description": "Price tab; defaults to paper",
+            "enum": [
+              "paper",
+              "online",
+              "arena"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mtggoldfish.deckResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an MTGGoldfish decklist",
+        "tags": [
+          "mtggoldfish"
+        ]
+      }
+    },
+    "/mtggoldfish/deck-search": {
+      "get": {
+        "description": "Searches MTGGoldfish's tournament and user-submitted decks by deck name, format, player, date range and up to two contained cards, and returns each deck's id, name, date, source event, format and author. Alternatively pass query, the site's Advanced Query syntax (format:modern c=r usd<=200 date>=30d), instead of the simple filters. Follow has_more with page.",
+        "operationId": "mtggoldfish-deck-search",
+        "parameters": [
+          {
+            "description": "Advanced Query (up to 240 characters), the site's own syntax; replaces every simple filter below except page",
+            "in": "query",
+            "name": "query",
+            "type": "string",
+            "x-example": "format:modern usd<=200 date>=30d"
+          },
+          {
+            "description": "Deck name contains, up to 120 characters",
+            "in": "query",
+            "name": "name",
+            "type": "string",
+            "x-example": "landfall"
+          },
+          {
+            "description": "Deck format",
+            "enum": [
+              "standard",
+              "modern",
+              "pioneer",
+              "historic",
+              "explorer",
+              "timeless",
+              "alchemy",
+              "pauper",
+              "legacy",
+              "vintage",
+              "penny_dreadful",
+              "premodern",
+              "duel_commander",
+              "commander",
+              "brawl",
+              "arena_singleton",
+              "gladiator",
+              "artisan_historic",
+              "cascade",
+              "oathbreaker",
+              "canadian_highlander",
+              "old_school",
+              "no_banned_list_modern",
+              "frontier",
+              "tiny_leaders",
+              "limited",
+              "block",
+              "free_form"
+            ],
+            "in": "query",
+            "name": "format",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated deck sources (tournament, user); defaults to both",
+            "in": "query",
+            "name": "types",
+            "type": "string",
+            "x-example": "tournament"
+          },
+          {
+            "description": "Player or author name, up to 120 characters",
+            "in": "query",
+            "name": "player",
+            "type": "string"
+          },
+          {
+            "description": "Start date YYYY-MM-DD; defaults to 14 days before date_to",
+            "in": "query",
+            "name": "date_from",
+            "type": "string",
+            "x-example": "2026-10-01"
+          },
+          {
+            "description": "End date YYYY-MM-DD; defaults to today",
+            "in": "query",
+            "name": "date_to",
+            "type": "string",
+            "x-example": "2026-11-16"
+          },
+          {
+            "description": "A card the deck must contain",
+            "in": "query",
+            "name": "card",
+            "type": "string",
+            "x-example": "Llanowar Elves"
+          },
+          {
+            "description": "Minimum copies of card, 1-99; defaults to 1",
+            "in": "query",
+            "name": "card_quantity",
+            "type": "integer",
+            "x-example": 4
+          },
+          {
+            "description": "Where card must be",
+            "enum": [
+              "maindeck",
+              "sideboard",
+              "commander"
+            ],
+            "in": "query",
+            "name": "card_board",
+            "type": "string"
+          },
+          {
+            "description": "A second card the deck must contain",
+            "in": "query",
+            "name": "card2",
+            "type": "string"
+          },
+          {
+            "description": "Minimum copies of card2, 1-99; defaults to 1",
+            "in": "query",
+            "name": "card2_quantity",
+            "type": "integer"
+          },
+          {
+            "description": "Where card2 must be",
+            "enum": [
+              "maindeck",
+              "sideboard",
+              "commander"
+            ],
+            "in": "query",
+            "name": "card2_board",
+            "type": "string"
+          },
+          {
+            "description": "Page, 1-500; defaults to 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mtggoldfish.deckSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search MTGGoldfish decks",
+        "tags": [
+          "mtggoldfish"
+        ]
+      }
+    },
+    "/mtggoldfish/filters": {
+      "get": {
+        "description": "Returns every accepted enum value of the MTGGoldfish routes: metagame, staples, tournament, deck-search and card-deck formats, staple categories, deck-search sources and boards, price and deck types, movers scopes, directions and periods, price lists, price indexes and price-history kinds. Set slugs and codes come from /mtggoldfish/sets.",
+        "operationId": "mtggoldfish-filters",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mtggoldfish.filtersResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List MTGGoldfish filter values",
+        "tags": [
+          "mtggoldfish"
+        ]
+      }
+    },
+    "/mtggoldfish/metagame": {
+      "get": {
+        "description": "Returns one Magic: The Gathering format's metagame breakdown from MTGGoldfish: every archetype with its meta share, deck count, key cards, colors and paper (USD) and MTGO (tix) deck price, over MTGGoldfish's default 30-day window. Follow has_more with page.",
+        "operationId": "mtggoldfish-metagame",
+        "parameters": [
+          {
+            "description": "Metagame format",
+            "enum": [
+              "standard",
+              "modern",
+              "pioneer",
+              "historic",
+              "explorer",
+              "timeless",
+              "alchemy",
+              "pauper",
+              "legacy",
+              "vintage",
+              "penny_dreadful",
+              "premodern",
+              "duel_commander",
+              "commander",
+              "brawl"
+            ],
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "type": "string",
+            "x-example": "modern"
+          },
+          {
+            "description": "Page, 1-500; defaults to 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mtggoldfish.metagameResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an MTGGoldfish format metagame",
+        "tags": [
+          "mtggoldfish"
+        ]
+      }
+    },
+    "/mtggoldfish/movers": {
+      "get": {
+        "description": "Returns MTGGoldfish's movers and shakers: the up to 50 biggest daily or weekly paper or MTGO price winners or losers in a format or a set, with price, change and percent change.",
+        "operationId": "mtggoldfish-movers",
+        "parameters": [
+          {
+            "description": "Price type; defaults to paper",
+            "enum": [
+              "paper",
+              "online"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "all, a format (standard, modern, pioneer, pauper, legacy, vintage) or a lower-case set code from /mtggoldfish/sets; defaults to all",
+            "in": "query",
+            "name": "scope",
+            "type": "string",
+            "x-example": "standard"
+          },
+          {
+            "description": "Defaults to winners",
+            "enum": [
+              "winners",
+              "losers"
+            ],
+            "in": "query",
+            "name": "direction",
+            "type": "string"
+          },
+          {
+            "description": "Day over day or week over week; defaults to dod",
+            "enum": [
+              "dod",
+              "wow"
+            ],
+            "in": "query",
+            "name": "period",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mtggoldfish.moversResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get MTGGoldfish price movers",
+        "tags": [
+          "mtggoldfish"
+        ]
+      }
+    },
+    "/mtggoldfish/price-history": {
+      "get": {
+        "description": "Returns the full daily paper (USD) or MTGO (tix) price history of one printing (kind=card, id=card_id) or one set subset (kind=set, id=price_history_id), plus the chart's reprint and release annotations.",
+        "operationId": "mtggoldfish-price-history",
+        "parameters": [
+          {
+            "description": "card_id from /mtggoldfish/card or autocomplete, or a set price_history_id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "Llanowar Elves [FDN]"
+          },
+          {
+            "description": "card or set; defaults to card",
+            "enum": [
+              "card",
+              "set"
+            ],
+            "in": "query",
+            "name": "kind",
+            "type": "string"
+          },
+          {
+            "description": "Price type; defaults to paper",
+            "enum": [
+              "paper",
+              "online"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mtggoldfish.priceHistoryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get MTGGoldfish price history",
+        "tags": [
+          "mtggoldfish"
+        ]
+      }
+    },
+    "/mtggoldfish/price-index": {
+      "get": {
+        "description": "Returns one MTGGoldfish price index (a format's total price or the Reserved List): the index total, change and rising/declining counts, and every card with set code, rarity, price and daily and weekly change.",
+        "operationId": "mtggoldfish-price-index",
+        "parameters": [
+          {
+            "description": "Price index",
+            "enum": [
+              "WOE_EOE",
+              "pioneer",
+              "modern",
+              "legacy",
+              "vintage",
+              "PAUPER",
+              "RESERVED_LIST"
+            ],
+            "in": "query",
+            "name": "index",
+            "required": true,
+            "type": "string",
+            "x-example": "modern"
+          },
+          {
+            "description": "Price type; defaults to paper",
+            "enum": [
+              "paper",
+              "online"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mtggoldfish.priceIndexResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an MTGGoldfish price index",
+        "tags": [
+          "mtggoldfish"
+        ]
+      }
+    },
+    "/mtggoldfish/price-list": {
+      "get": {
+        "description": "Returns one MTGGoldfish price list: for each set of the list's format group, the priced cards by rarity with their current paper or MTGO price and a rising or falling marker.",
+        "operationId": "mtggoldfish-price-list",
+        "parameters": [
+          {
+            "description": "Price list",
+            "enum": [
+              "standard",
+              "pioneer",
+              "modern_one",
+              "modern_two",
+              "legacy_one",
+              "legacy_two",
+              "special",
+              "boosters"
+            ],
+            "in": "query",
+            "name": "list",
+            "required": true,
+            "type": "string",
+            "x-example": "standard"
+          },
+          {
+            "description": "Price type; defaults to paper",
+            "enum": [
+              "paper",
+              "online"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mtggoldfish.priceListResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an MTGGoldfish price list",
+        "tags": [
+          "mtggoldfish"
+        ]
+      }
+    },
+    "/mtggoldfish/search": {
+      "get": {
+        "description": "Runs MTGGoldfish's site search. mode=cards returns one row per matching card name, mode=printings (the default) every matching printing with set, rarity, collector number and paper price, mode=decks the matching deck archetypes with format and colors, and mode=tournaments the matching events with date and format. Each page has 20 rows and reports the total; follow has_more with page. sort_by (name, set, rarity) and sort_direction apply to the two card modes only. An empty result is a valid 200. Use /mtggoldfish/card, /mtggoldfish/archetype or /mtggoldfish/tournament for a row.",
+        "operationId": "mtggoldfish-search",
+        "parameters": [
+          {
+            "description": "Search text, up to 120 characters",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "lightning bolt"
+          },
+          {
+            "description": "What to search; defaults to printings",
+            "enum": [
+              "cards",
+              "printings",
+              "decks",
+              "tournaments"
+            ],
+            "in": "query",
+            "name": "mode",
+            "type": "string"
+          },
+          {
+            "description": "Order of the card modes; defaults to name",
+            "enum": [
+              "name",
+              "set",
+              "rarity"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string"
+          },
+          {
+            "description": "Direction of the card modes; defaults to asc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "sort_direction",
+            "type": "string"
+          },
+          {
+            "description": "Page, 1-500; defaults to 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mtggoldfish.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search MTGGoldfish cards, decks and tournaments",
+        "tags": [
+          "mtggoldfish"
+        ]
+      }
+    },
+    "/mtggoldfish/set": {
+      "get": {
+        "description": "Returns every card of one set or subset (main set, foils, showcase, borderless, promos, sealed and so on) with rarity, finish, collector number and paper, MTGO and Arena prices with daily and weekly change, plus the set's subsets, code, release date, total prices and price_history_id.",
+        "operationId": "mtggoldfish-set",
+        "parameters": [
+          {
+            "description": "Set slug from /mtggoldfish/sets",
+            "in": "query",
+            "name": "set",
+            "required": true,
+            "type": "string",
+            "x-example": "Bloomburrow"
+          },
+          {
+            "description": "Subset slug from the subsets list of this route; defaults to the main set",
+            "in": "query",
+            "name": "subset",
+            "type": "string",
+            "x-example": "Main Set Foils"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mtggoldfish.setResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an MTGGoldfish set price list",
+        "tags": [
+          "mtggoldfish"
+        ]
+      }
+    },
+    "/mtggoldfish/sets": {
+      "get": {
+        "description": "Returns every Magic set MTGGoldfish prices with its slug, set code, release date, format group, logo and symbol. Use the slug with /mtggoldfish/set and the lower-case code as a movers scope.",
+        "operationId": "mtggoldfish-sets",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mtggoldfish.setsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List MTGGoldfish sets",
+        "tags": [
+          "mtggoldfish"
+        ]
+      }
+    },
+    "/mtggoldfish/staples": {
+      "get": {
+        "description": "Returns a format's most played cards with their share of decks, average copies and mana cost, overall or for creatures, spells or lands.",
+        "operationId": "mtggoldfish-staples",
+        "parameters": [
+          {
+            "description": "Staples format",
+            "enum": [
+              "standard",
+              "modern",
+              "pioneer",
+              "historic",
+              "explorer",
+              "timeless",
+              "alchemy",
+              "pauper",
+              "legacy",
+              "vintage",
+              "penny_dreadful",
+              "premodern",
+              "duel_commander"
+            ],
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "type": "string",
+            "x-example": "modern"
+          },
+          {
+            "description": "Defaults to all",
+            "enum": [
+              "all",
+              "creatures",
+              "spells",
+              "lands"
+            ],
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mtggoldfish.staplesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get MTGGoldfish format staples",
+        "tags": [
+          "mtggoldfish"
+        ]
+      }
+    },
+    "/mtggoldfish/tournament": {
+      "get": {
+        "description": "Returns one tournament's results: format, date and source, standings with place, deck id, archetype, colors, pilot and paper/MTGO deck prices, the archetype breakdown and the most played cards, creatures, spells and lands.",
+        "operationId": "mtggoldfish-tournament",
+        "parameters": [
+          {
+            "description": "Tournament id or slug from /mtggoldfish/tournaments",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "68018"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mtggoldfish.tournamentResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an MTGGoldfish tournament",
+        "tags": [
+          "mtggoldfish"
+        ]
+      }
+    },
+    "/mtggoldfish/tournaments": {
+      "get": {
+        "description": "Searches MTGGoldfish's tournament results by name, format and date range and returns each event's id, name, date, format and decklist count. Follow has_more with page.",
+        "operationId": "mtggoldfish-tournaments",
+        "parameters": [
+          {
+            "description": "Event name contains, up to 120 characters",
+            "in": "query",
+            "name": "name",
+            "type": "string",
+            "x-example": "Challenge"
+          },
+          {
+            "description": "Tournament format",
+            "enum": [
+              "standard",
+              "modern",
+              "pioneer",
+              "historic",
+              "explorer",
+              "timeless",
+              "alchemy",
+              "pauper",
+              "legacy",
+              "vintage",
+              "penny_dreadful",
+              "premodern"
+            ],
+            "in": "query",
+            "name": "format",
+            "type": "string"
+          },
+          {
+            "description": "Start date YYYY-MM-DD; defaults to 14 days before date_to",
+            "in": "query",
+            "name": "date_from",
+            "type": "string",
+            "x-example": "2026-10-01"
+          },
+          {
+            "description": "End date YYYY-MM-DD; defaults to today",
+            "in": "query",
+            "name": "date_to",
+            "type": "string",
+            "x-example": "2026-11-16"
+          },
+          {
+            "description": "Page, 1-500; defaults to 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mtggoldfish.tournamentsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search MTGGoldfish tournaments",
+        "tags": [
+          "mtggoldfish"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "mtggoldfish"
+    }
+  ]
+}
